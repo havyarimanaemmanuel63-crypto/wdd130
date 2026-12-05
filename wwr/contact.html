@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | White Water Rafting</title>
-<meta name="description" content="Contact White Water Rafting for reservations, general inquiries, or website suggestions. Find our address, phone number, email, and team.">
+    <meta name="description" content="Contact White Water Rafting for reservations, general inquiries, or website suggestions. Find our address, phone number, email, and team.">
     <meta name="author" content="Emmanuel Havyarimana">
     <link rel="stylesheet" href="styles/rafting.css">
 </head>
@@ -17,74 +18,73 @@
             <a href="trips.html">Trips</a>
             <a href="contact.html">Contact Us</a>
         </nav>
-         </header>
+    </header>
 
-   <main>
-  <h1>Contact White Water Rafting</h1>
+    <main>
+        <h1>Contact White Water Rafting</h1>
 
-  <!-- 1. Coordonnées et Carte Google -->
-  <section class="contact-info">
-    <div class="company-details">
-      <h2>Company Information</h2>
-      <p><strong>Address:</strong> 123 River Road, Rapids City, ID 83440</p>
-      <p><strong>Phone:</strong> +1 (208) 555-0199</p>
-      <p><strong>Email:</strong> info@whitewaterrafting.com</p>
-    </div>
+        <!-- 1. Company Information and Google Map -->
+        <section class="contact-info">
+            <div class="company-details">
+                <h2>Company Information</h2>
+                <p><strong>Address:</strong> 123 River Road, Rapids City, ID 83440</p>
+                <p><strong>Phone:</strong> +1 (208) 555-0199</p>
+                <p><strong>Email:</strong> info@whitewaterrafting.com</p>
+            </div>
 
-    <div class="map">
-      <!-- Remplacez le src par votre lien Google Maps et vérifiez qu'il n'y a PAS style="border:0;" -->
-      <iframe src="https://openstreetmap.org" width="400" height="300" loading="lazy"></iframe>
-    </div>
-  </section>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.0!2d-116.2023!3d43.6150!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54aef8d100000001%3A0x0!2sBoise%20River!5e0!3m2!1sen!2sus!4v1700000000000" width="400" height="300" loading="lazy"></iframe>
+            </div>
+        </section>
 
-  <!-- 2. Les 3 employés (vérifiez les noms de vos fichiers dans le dossier images/) -->
-  <section class="employees">
-    <h2>Meet Our Team</h2>
-    <div class="employee-profiles">
-      <figure>
-        <img src="images/employee1.jpg" alt="John Doe - Lead River Guide">
-        <figcaption>John Doe - Lead River Guide</figcaption>
-      </figure>
-      <figure>
-        <img src="images/employee2.jpg" alt="Jane Smith - Reservation Manager">
-        <figcaption>Jane Smith - Reservation Manager</figcaption>
-      </figure>
-      <figure>
-        <img src="images/employee3.jpg" alt="Alex Brown - Safety Coordinator">
-        <figcaption>Alex Brown - Safety Coordinator</figcaption>
-      </figure>
-    </div>
-  </section>
+        <!-- 2. Employee Profiles -->
+        <section class="employees">
+            <h2>Meet Our Team</h2>
+            <div class="employee-profiles">
+                <figure>
+                    <img src="images/employee1.jpg" alt="John Doe - Lead River Guide">
+                    <figcaption>John Doe - Lead River Guide</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/employee2.jpg" alt="Jane Smith - Reservation Manager">
+                    <figcaption>Jane Smith - Reservation Manager</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/employee3.jpg" alt="Alex Brown - Safety Coordinator">
+                    <figcaption>Alex Brown - Safety Coordinator</figcaption>
+                </figure>
+            </div>
+        </section>
 
-  <!-- 3. Le formulaire de contact -->
-  <section class="contact-form">
-    <h2>Send Us a Message</h2>
-    <form action="#" method="post">
-      <label for="username">Your Name:</label>
-      <input type="text" id="username" name="username" required>
+        <!-- 3. Contact Form -->
+        <section class="contact-form">
+            <h2>Send Us a Message</h2>
+            <form action="#" method="post">
+                <label for="username">Your Name:</label>
+                <input type="text" id="username" name="username" required>
 
-      <label for="useremail">Your Email:</label>
-      <input type="email" id="useremail" name="useremail" required>
+                <label for="useremail">Your Email:</label>
+                <input type="email" id="useremail" name="useremail" required>
 
-      <fieldset>
-  <legend>Purpose of the Message:</legend>
-  <label for="purpose-general"><input type="radio" id="purpose-general" name="purpose" value="general" required> General Inquiry</label>
-  <label for="purpose-reservation"><input type="radio" id="purpose-reservation" name="purpose" value="reservation"> Reservation Question</label>
-  <label for="purpose-suggestion"><input type="radio" id="purpose-suggestion" name="purpose" value="suggestion"> Website Suggestion</label>
-</fieldset>
+                <fieldset>
+                    <legend>Purpose of the Message:</legend>
+                    <label for="purpose-general"><input type="radio" id="purpose-general" name="purpose" value="general" required> General Inquiry</label>
+                    <label for="purpose-reservation"><input type="radio" id="purpose-reservation" name="purpose" value="reservation"> Reservation Question</label>
+                    <label for="purpose-suggestion"><input type="radio" id="purpose-suggestion" name="purpose" value="suggestion"> Website Suggestion</label>
+                </fieldset>
 
-      <label for="message">Message:</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
 
-      <label>
-        <input type="checkbox" name="newsletter" id="newsletter">
-        Please subscribe me to the monthly newsletter
-      </label>
+                <label for="newsletter">
+                    <input type="checkbox" name="newsletter" id="newsletter">
+                    Please subscribe me to the monthly newsletter
+                </label>
 
-      <button type="submit">Send My Message</button>
-    </form>
-  </section>
-</main>
+                <button type="submit">Send My Message</button>
+            </form>
+        </section>
+    </main>
 
     <footer>
         <p>&copy; 2026 | White Water Rafting | Emmanuel Havyarimana</p>
@@ -95,16 +95,10 @@
             <a href="https://twitter.com">
                 <img src="images/twitter.png" alt="Twitter">
             </a>
-             <a href="https://instagram.com">
+            <a href="https://instagram.com">
                 <img src="images/instagram.png" alt="Instagram">
             </a>
         </nav>
     </footer>
 </body>
 </html>
-
-
-
-
-
-
