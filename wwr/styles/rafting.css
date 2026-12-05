@@ -1,4 +1,3 @@
-
 /* =========================================
    GLOBAL VARIABLES & BASE STYLES
    ========================================= */
@@ -75,76 +74,60 @@ header nav a:hover {
 }
 
 /* =========================================
-   CONTACT US PAGE LAYOUT (W05)
+   CONTACT US PAGE LAYOUT (W05 WIREFRAME)
    ========================================= */
-.contact-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: center;
+.contact-main {
+    padding: 1.5rem 1rem;
+}
+
+.company-info {
+    text-align: center;
     background-color: var(--accent1-color);
     padding: 1.5rem;
     border-radius: 6px;
-    margin: 1.5rem 0;
+    margin-bottom: 2rem;
 }
 
-.company-details p {
-    margin-bottom: 0.6rem;
+.company-info h1 {
+    margin-bottom: 0.5rem;
+}
+
+.company-info p {
+    margin: 0.25rem 0;
     font-size: 1.05rem;
 }
 
-.map iframe {
+/* 2-Column Grid: Map on Left, Form on Right */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 3rem;
+}
+
+.map-container iframe {
     width: 100%;
-    height: 300px;
-    border: 1px solid #cccccc;
+    height: 430px;
+    border: 0;
     border-radius: 6px;
     display: block;
 }
 
-.employees {
-    margin: 2.5rem 0;
-    text-align: center;
-}
-
-.employee-profiles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 1rem;
-}
-
-.employee-profiles figure {
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
     background-color: var(--accent1-color);
-    padding: 1rem;
+    padding: 1.5rem;
     border-radius: 6px;
     border: 1px solid #e0e6eb;
 }
 
-.employee-profiles img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    border-radius: 4px;
-    margin-bottom: 0.6rem;
-}
-
-.employee-profiles figcaption {
-    font-weight: bold;
-    color: var(--primary-color);
-}
-
-.contact-form {
-    background-color: var(--accent1-color);
-    padding: 2rem;
-    border-radius: 6px;
-    margin: 2rem 0;
-}
-
-.contact-form form {
-    display: grid;
-    gap: 1rem;
-    max-width: 650px;
-    margin: 0 auto;
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
 }
 
 .contact-form label {
@@ -161,31 +144,42 @@ header nav a:hover {
     border-radius: 4px;
     font-size: 1rem;
     font-family: inherit;
+    background-color: #ffffff;
 }
 
-.contact-form fieldset {
+.radio-group {
     border: 1px solid #cccccc;
     border-radius: 4px;
     padding: 1rem;
     background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
 }
 
-.contact-form legend {
+.radio-group legend {
     font-weight: bold;
     color: var(--primary-color);
     padding: 0 0.5rem;
 }
 
-.contact-form fieldset label {
-    display: block;
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: normal;
-    margin: 0.4rem 0;
     cursor: pointer;
 }
 
-.contact-form input[type="radio"],
-.contact-form input[type="checkbox"] {
-    margin-right: 0.5rem;
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkbox-row label {
+    font-weight: normal;
+    cursor: pointer;
 }
 
 .contact-form button {
@@ -202,6 +196,40 @@ header nav a:hover {
 
 .contact-form button:hover {
     background-color: var(--secondary-color);
+}
+
+/* Employees Section: 3 Horizontal Columns */
+.employees {
+    margin: 2.5rem 0;
+    text-align: center;
+}
+
+.employee-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.employee-cards figure {
+    background-color: var(--accent1-color);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #e0e6eb;
+    margin: 0;
+}
+
+.employee-cards img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+}
+
+.employee-cards figcaption {
+    font-weight: bold;
+    color: var(--primary-color);
 }
 
 /* =========================================
@@ -388,8 +416,443 @@ footer .socialmedia img {
         flex-wrap: wrap;
     }
 
-    .contact-info,
-    .employee-profiles,
+    .contact-grid,
+    .employee-cards,
+    .home-grid,
+    .trips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        top: 10%;
+        font-size: 1.25rem;
+        padding: 0.6rem;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }/* =========================================
+   GLOBAL VARIABLES & BASE STYLES
+   ========================================= */
+:root {
+    --primary-color: #003049;
+    --secondary-color: #00507a;
+    --accent1-color: #f4f7f9;
+    --accent2-color: #fcbf49;
+    --heading-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --body-font: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--body-font);
+    color: #222222;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+header, main, footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+header {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 6px 6px;
+}
+
+header img {
+    width: 110px;
+    height: auto;
+}
+
+header nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
+
+header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.05rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+header nav a:hover {
+    background-color: var(--secondary-color);
+}
+
+/* =========================================
+   CONTACT US PAGE LAYOUT (W05 WIREFRAME)
+   ========================================= */
+.contact-main {
+    padding: 1.5rem 1rem;
+}
+
+.company-info {
+    text-align: center;
+    background-color: var(--accent1-color);
+    padding: 1.5rem;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+}
+
+.company-info h1 {
+    margin-bottom: 0.5rem;
+}
+
+.company-info p {
+    margin: 0.25rem 0;
+    font-size: 1.05rem;
+}
+
+/* 2-Column Grid: Map on Left, Form on Right */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 3rem;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 430px;
+    border: 0;
+    border-radius: 6px;
+    display: block;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: var(--accent1-color);
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid #e0e6eb;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: #222222;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+.radio-group {
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    padding: 1rem;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.radio-group legend {
+    font-weight: bold;
+    color: var(--primary-color);
+    padding: 0 0.5rem;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkbox-row label {
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.contact-form button {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact-form button:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Employees Section: 3 Horizontal Columns */
+.employees {
+    margin: 2.5rem 0;
+    text-align: center;
+}
+
+.employee-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.employee-cards figure {
+    background-color: var(--accent1-color);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #e0e6eb;
+    margin: 0;
+}
+
+.employee-cards img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+}
+
+.employee-cards figcaption {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* =========================================
+   HOME & TRIPS PAGES LAYOUT (W06 PROJECT)
+   ========================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero h1 {
+    position: absolute;
+    top: 20%;
+    left: 5%;
+    right: 5%;
+    background-color: rgba(0, 48, 73, 0.85);
+    color: #ffffff;
+    padding: 1rem;
+    text-align: center;
+}
+
+.cta-section {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin: 1.5rem 0;
+    background-color: var(--accent1-color);
+    border-radius: 6px;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-color);
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.trips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.trip-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e6eb;
+    border-radius: 6px;
+    padding: 1rem;
+}
+
+.grid-item img,
+.trip-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.newsletter {
+    background-color: var(--accent1-color);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 6px;
+}
+
+.newsletter form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.newsletter input,
+.newsletter button {
+    padding: 0.6rem;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.newsletter input {
+    border: 1px solid #cccccc;
+}
+
+.newsletter button {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.newsletter button:hover {
+    background-color: var(--secondary-color);
+}
+
+.trips-table {
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.trips-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.trips-table th,
+.trips-table td {
+    border: 1px solid #cccccc;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.trips-table th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.trips-table tbody tr:nth-child(even) {
+    background-color: var(--accent1-color);
+}
+
+/* =========================================
+   FOOTER & SOCIAL MEDIA
+   ========================================= */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    margin-top: 2rem;
+    border-radius: 6px 6px 0 0;
+}
+
+footer .socialmedia {
+    display: flex;
+    gap: 1rem;
+}
+
+footer .socialmedia img {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .contact-grid,
+    .employee-cards,
     .home-grid,
     .trips-grid {
         grid-template-columns: 1fr;
@@ -406,4 +869,5 @@ footer .socialmedia img {
         gap: 1rem;
         text-align: center;
     }
+}
 }
